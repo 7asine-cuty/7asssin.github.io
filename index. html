@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<title>GTA HASSIN CITY | DELTA VERSION</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --gold:#e9b84d;
+  --orange:#e66b35;
+  --dark:#101014;
+  --panel:#1a1a20;
+  --muted:#a4a1a5;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--dark);
+  color:white;
+  font-family:'Cairo',sans-serif;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+nav {
+  position:absolute;
+  top:0;
+  width:100%;
+  z-index:5;
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(#0009,transparent);
+}
+
+.logo {
+  font-weight:900;
+  font-size:19px;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+
+.nav-label {
+  border:1px solid #ffffff40;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:12px;
+  background:#0005;
+}
+
+.hero {
+  min-height:680px;
+  height:95vh;
+  max-height:900px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  background:
+  linear-gradient(0deg,#101014 1%,transparent 75%),
+  linear-gradient(90deg,#101014aa,#10101420),
+  url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=90')
+  center/cover;
+}
+
+.hero-content {
+  width:min(800px,90%);
+  margin:auto;
+  padding-top:80px;
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-weight:800;
+  letter-spacing:3px;
+  font-size:13px;
+}
+
+.hero h1 {
+  font-size:clamp(42px,9vw,92px);
+  font-weight:900;
+  line-height:1.15;
+  margin:15px 0;
+  text-shadow:0 8px 35px #000;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero p {
+  color:#e0dfe1;
+  max-width:570px;
+  line-height:2;
+  font-size:15px;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.btn {
+  border:0;
+  border-radius:13px;
+  padding:14px 23px;
+  font-family:inherit;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  transition:.25s;
+}
+
+.btn:hover {transform:translateY(-3px)}
+
+.primary {
+  background:linear-gradient(135deg,#f4cc69,#d78d2b);
+  color:#17120b;
+  box-shadow:0 8px 30px #e9b84d35;
+}
+
+.secondary {
+  border:1px solid #ffffff50;
+  color:white;
+  background:#ffffff12;
+}
+
+section {
+  width:min(1100px,90%);
+  margin:75px auto;
+}
+
+.section-head {
+  margin-bottom:25px;
+}
+
+.section-head small {
+  color:var(--gold);
+  font-weight:800;
+}
+
+.section-head h2 {
+  font-size:clamp(25px,5vw,38px);
+  margin-top:7px;
+}
+
+.section-head p {
+  color:var(--muted);
+  line-height:2;
+  margin-top:8px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.card {
+  background:linear-gradient(145deg,#222229,#17171c);
+  border:1px solid #ffffff12;
+  border-radius:22px;
+  padding:23px;
+  overflow:hidden;
+}
+
+.card h3 {
+  color:var(--gold);
+  margin-bottom:10px;
+  font-size:18px;
+}
+
+.card p {
+  color:#c2c0c5;
+  font-size:14px;
+  line-height:2;
+}
+
+.cover {
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  border-radius:19px;
+  margin-bottom:17px;
+}
+
+.info-table {
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:15px;
+}
+
+.info-table td {
+  padding:15px 13px;
+  border-bottom:1px solid #ffffff12;
+  font-size:14px;
+}
+
+.info-table td:first-child {
+  color:var(--muted);
+  width:42%;
+}
+
+.info-table td:last-child {
+  font-weight:700;
+}
+
+.gold{color:var(--gold)}
+
+.characters {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.character {
+  border-radius:20px;
+  padding:22px;
+  background:#1b1b21;
+  border:1px solid #ffffff12;
+}
+
+.character .number {
+  color:var(--orange);
+  font-size:30px;
+  font-weight:900;
+}
+
+.character h3{margin:8px 0;color:var(--gold)}
+.character p{font-size:13px;color:#bcbac0;line-height:1.9}
+
+.gallery {
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:13px;
+}
+
+.gallery img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:18px;
+}
+
+.gallery img:first-child {
+  height:453px;
+  grid-row:span 2;
+}
+
+.steps {
+  display:grid;
+  gap:13px;
+}
+
+.step {
+  background:#1b1b21;
+  border:1px solid #ffffff10;
+  border-radius:17px;
+  padding:18px;
+  display:flex;
+  gap:15px;
+  align-items:flex-start;
+}
+
+.step-number {
+  background:#e9b84d20;
+  color:var(--gold);
+  border-radius:12px;
+  min-width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+}
+
+.step p {
+  color:#bbb9bf;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.notice {
+  background:linear-gradient(130deg,#392719,#201a18);
+  border:1px solid #d9943c55;
+  border-radius:20px;
+  padding:23px;
+  line-height:2;
+}
+
+.music {
+  position:fixed;
+  bottom:17px;
+  left:17px;
+  z-index:10;
+  background:#25252c;
+  border:1px solid #e9b84d66;
+  border-radius:40px;
+  padding:10px 15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 8px 30px #0008;
+}
+
+.music button {
+  border:0;
+  background:var(--gold);
+  color:#111;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.music span{font-size:12px}
+
+footer {
+  border-top:1px solid #ffffff15;
+  text-align:center;
+  padding:35px 15px;
+  color:#999;
+  font-size:12px;
+  line-height:2;
+}
+
+@media(max-width:650px) {
+  .hero{min-height:650px;height:85vh}
+  .grid,.characters{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .gallery img,.gallery img:first-child{
+    height:230px;
+    grid-row:auto;
+  }
+  section{margin:55px auto}
+  nav{padding:17px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">GTA HASSIN CITY</div>
+  <div class="nav-label">DELTA EDITION · 1.0</div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">AN OPEN WORLD PROJECT</div>
+
+    <h1>HASSIN<br><span>CITY</span></h1>
+
+    <p>
+      مدينة واحدة، عالم مفتوح، وصراعات لا تنتهي.
+      اكتشف حاسين في تجربة ألعاب أكشن وحياة واقعية
+      مستوحاة من أجواء الجزائر.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary"
+         href="https://www.mediafire.com/file/g8wfy3bpaxsxi8u/myapp-v1.0.0-1.7z/file"
+         target="_blank" rel="noopener">
+         ⬇ تحميل اللعبة
+      </a>
+
+      <a class="btn secondary" href="#story">
+        اكتشف اللعبة
+      </a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="section-head">
+    <small>GAME INFORMATION</small>
+    <h2>معلومات اللعبة</h2>
+    <p>كل ما تحتاج معرفته قبل تحميل إصدار Delta.</p>
+  </div>
+
+  <div class="card">
+    <table class="info-table">
+      <tr><td>اسم اللعبة</td><td>GTA HASSIN CITY</td></tr>
+      <tr><td>الإصدار</td><td class="gold">DELTA VERSION</td></tr>
+      <tr><td>نوع المشروع</td><td>عالم مفتوح / أكشن / حياة واقعية</td></tr>
+      <tr><td>المنصة المستهدفة</td><td>أجهزة Android</td></tr>
+      <tr><td>حجم الملف المعلن</td><td>11 GB</td></tr>
+      <tr><td>صيغة التحميل</td><td>7Z مضغوط</td></tr>
+      <tr><td>المطور</td><td>بن علي سامي</td></tr>
+      <tr><td>حالة الإصدار</td><td class="gold">نسخة تجريبية أولية DELTA</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="story">
+  <div class="section-head">
+    <small>THE STORY</small>
+    <h2>قصة حاسين سيتي</h2>
+    <p>وراء هدوء المدينة عالم آخر مليء بالأسرار.</p>
+  </div>
+
+  <div class="card">
+    <img class="cover"
+      src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"
+      alt="مشهد سينمائي للمدينة">
+
+    <p>
+      تدور أحداث GTA HASSIN CITY في عالم مستوحى من بلدية حاسين
+      الجزائرية، حيث تتشابك حياة السكان مع صراعات العصابات
+      والتهريب والأجهزة الأمنية.
+
+      يجد اللاعب نفسه وسط مدينة تتغير أحداثها باستمرار،
+      ويخوض تجربة تجمع بين الاستكشاف والمهام والمغامرة.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <small>MAIN CHARACTERS</small>
+    <h2>شخصيات القصة</h2>
+  </div>
+
+  <div class="characters">
+    <div class="character">
+      <div class="number">01</div>
+      <h3>عثمان</h3>
+      <p>رئيس عصابة ديبلينو 29، شخصية محورية في صراعات المدينة.</p>
+    </div>
+
+    <div class="character">
+      <div class="number">02</div>
+      <h3>يوسف شنق</h3>
+      <p>رئيس عصابة سكرية 29، يسعى لتوسيع نفوذه.</p>
+    </div>
+
+    <div class="character">
+      <div class="number">03</div>
+      <h3>عزيز نغماش</h3>
+      <p>شخصية مرتبطة بعالم تهريب الأسلحة.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <small>GAME WORLD</small>
+    <h2>عالم اللعبة</h2>
+    <p>أماكن وأجواء مستوحاة من الحياة الجزائرية.</p>
+  </div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=85" alt="المدينة">
+    <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85" alt="أضواء المدينة">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85" alt="مناظر طبيعية">
+  </div>
+  <p style="color:#999;font-size:11px;margin-top:12px">
+    صور توضيحية من الويب وليست لقطات مؤكدة من داخل اللعبة.
+  </p>
+</section>
+
+<section>
+  <div class="section-head">
+    <small>WHY DELTA?</small>
+    <h2>لماذا نسخة DELTA؟</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>01 — اختبار أولي</h3>
+      <p>إتاحة الإصدار الأولي لاختبار التجربة قبل الإصدارات القادمة.</p>
+    </div>
+    <div class="card">
+      <h3>02 — تحسين الأداء</h3>
+      <p>جمع الملاحظات حول الاستقرار والأداء على الأجهزة المختلفة.</p>
+    </div>
+    <div class="card">
+      <h3>03 — تطوير المحتوى</h3>
+      <p>مراجعة المحتوى وإضافة تحسينات تدريجية حسب خطة التطوير.</p>
+    </div>
+    <div class="card">
+      <h3>04 — اكتشاف الأخطاء</h3>
+      <p>تحديد المشاكل التي قد تظهر أثناء الاستخدام وإصلاحها في التحديثات.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="notice">
+    <h2 class="gold">تنبيه مهم بشأن نسخة DELTA</h2>
+    <p>
+      هذا إصدار تجريبي أولي وليس الإصدار النهائي.
+      قد يحتوي على أخطاء أو خصائص غير مكتملة،
+      وقد تختلف تجربة التشغيل حسب إمكانيات جهاز Android.
+      نعمل على تحسين التجربة في الإصدارات المقبلة.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <small>INSTALLATION GUIDE</small>
+    <h2>طريقة تحميل اللعبة</h2>
+    <p>اتبع الخطوات التالية على هاتف Android.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <div>
+        <h3>تحميل الملف</h3>
+        <p>اضغط على زر تحميل اللعبة وانتقل إلى MediaFire.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">2</div>
+      <div>
+        <h3>تنزيل الملف كاملاً</h3>
+        <p>انتظر حتى ينتهي تنزيل ملف myapp-v1.0.0-1.7z.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">3</div>
+      <div>
+        <h3>فك الضغط</h3>
+        <p>استعمل تطبيقاً موثوقاً يدعم ملفات 7Z مثل ZArchiver، وتأكد من توفر مساحة كافية.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-number">4</div>
+      <div>
+        <h3>تشغيل اللعبة</h3>
+        <p>افتح الملفات المستخرجة واتبع تعليمات التثبيت المرفقة إن وُجدت.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="text-align:center;padding:35px 20px">
+    <div class="eyebrow">YOUR ADVENTURE STARTS HERE</div>
+    <h2 style="font-size:30px;margin:12px 0">
+      ادخل عالم حاسين
+    </h2>
+    <p style="color:#aaa;margin-bottom:20px">
+      GTA HASSIN CITY — DELTA VERSION
+    </p>
+
+    <a class="btn primary"
+       href="https://www.mediafire.com/file/g8wfy3bpaxsxi8u/myapp-v1.0.0-1.7z/file"
+       target="_blank" rel="noopener">
+       ⬇ تحميل اللعبة من MediaFire
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">GTA HASSIN CITY</div>
+  <p>مشروع لعبة مستقل — DELTA VERSION</p>
+  <p>تطوير: بن علي سامي</p>
+  <p>© 2027 GTA HASSIN CITY. جميع الحقوق محفوظة لأصحابها.</p>
+</footer>
+
+<!-- موسيقى خلفية توليدية تعمل عند ضغط الزر -->
+<div class="music">
+  <button id="musicButton" aria-label="تشغيل الموسيقى">▶</button>
+  <span id="musicText">تشغيل الأجواء الموسيقية</span>
+</div>
+
+<script>
+let audioContext = null;
+let oscillators = [];
+let playing = false;
+
+const musicButton = document.getElementById("musicButton");
+const musicText = document.getElementById("musicText");
+
+async function toggleMusic() {
+  if (!audioContext) {
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      musicText.textContent = "الموسيقى غير مدعومة";
+      return;
+    }
+
+    audioContext = new AudioContextClass();
+
+    const master = audioContext.createGain();
+    master.gain.value = 0.025;
+    master.connect(audioContext.destination);
+
+    [55, 82.41, 110].forEach((frequency, index) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      osc.type = "sine";
+      osc.frequency.value = frequency;
+      gain.gain.value = index === 0 ? 0.5 : 0.2;
+
+      osc.connect(gain);
+      gain.connect(master);
+      osc.start();
+
+      oscillators.push(osc);
+    });
+  }
+
+  if (playing) {
+    await audioContext.suspend();
+    playing = false;
+    musicButton.textContent = "▶";
+    musicText.textContent = "تشغيل الأجواء الموسيقية";
+  } else {
+    await audioContext.resume();
+    playing = true;
+    musicButton.textContent = "Ⅱ";
+    musicText.textContent = "الموسيقى تعمل";
+  }
+}
+
+musicButton.addEventListener("click", toggleMusic);
+</script>
+
+</body>
+</html>
